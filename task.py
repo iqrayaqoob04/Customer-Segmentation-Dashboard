@@ -1,5 +1,6 @@
 import os
 import sys
+from pathlib import Path
 
 # Disable timeout limits
 os.environ["PYTHONUNBUFFERED"] = "1"
@@ -30,7 +31,8 @@ theme = {
 # ==================================================
 # DATA & CLUSTERING
 # ==================================================
-df = pd.read_csv("superstore_cleaned.csv", usecols=["Customer ID","Order ID","Sales","Profit","Quantity","Discount"])
+DATA_PATH = Path(__file__).resolve().parent / "superstore_cleaned.csv"
+df = pd.read_csv(DATA_PATH, usecols=["Customer ID","Order ID","Sales","Profit","Quantity","Discount"])
 df = df.dropna(subset=["Customer ID","Sales","Profit","Discount"])
 
 # Customer metrics
